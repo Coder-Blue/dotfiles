@@ -13,92 +13,64 @@
 }
 
 window {
-	location: east;
-	anchor: east;
-	width: 125;
-	x-offset: -25px;
-	background-color: @bg-col;
-	border: 5px solid;
-	border-radius: 22;
-	border-color: @mauve;
+    location: east;
+    anchor: east;
+    width: 110px;
+    x-offset: -20px;
+    background-color: @bg-col;
+    border: 4px solid;
+    border-radius: 20px;
+    border-color: @mauve;
 }
 
 mainbox {
-	spacing: 15px;
-	padding: 15px;
-	background-color: transparent;
-	children: ["listview"];
+    spacing: 12px;
+    padding: 14px;
+    background-color: transparent;
+    children: ["listview"];
 }
 
 listview {
-	columns: 1;
-	lines: 4;
-	cycle: false;
-	dynamic: true;
-	scrollbar: false;
-	layout: vertical;
-	spacing: 15px;
-	background-color: transparent;
-	border: 0px solid;
+    columns: 1;
+    lines: 4;
+    cycle: false;
+    dynamic: true;
+    scrollbar: false;
+    layout: vertical;
+    spacing: 12px;
+    background-color: transparent;
+    border: 0px solid;
 }
 
 element {
-	background-color: inherit;
-	text-color: @fg-col;
-	padding: 5px;
-	border-radius: 5px;
+    background-color: inherit;
+    text-color: @fg-col;
+    padding: 10px 0px;
+    border-radius: 12px;
+    children: ["element-text"];
 }
 
 element-text {
-	background-color: inherit;
-	text-color: inherit;
-	font: "CaskaydiaCove Nerd Font 35";
-	align-items: center;
-	vertical-align: 0.5;
-	horizontal-align: 0.5;
+    background-color: inherit;
+    text-color: inherit;
+    font: "CaskaydiaCove Nerd Font 26";
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
 }
 
-element.normal.normal {
-	background-color: transparent;
-	text-color: @fg-col;
-}
-
-element.normal.urgent {
-	background-color: transparent;
-	text-color: @fg-col;
-}
-
-element.normal.active {
-	background-color: transparent;
-	text-color: @fg-col;
-}
-
-element.selected.normal {
-	background-color: @mauve;
-	text-color: @bg-col;
-}
-
-element.selected.urgent {
-	background-color: @mauve;
-	text-color: @bg-col;
-}
-
-element.selected.active {
-	background-color: @mauve;
-	text-color: @bg-col;
-}
-
-element.alternate.normal {
-	background-color: transparent;
-	text-color: @fg-col;
-}
-
-element.alternate.urgent {
-	background-color: transparent;
-	text-color: @fg-col;
-}
-
+element.normal.normal,
+element.normal.urgent,
+element.normal.active,
+element.alternate.normal,
+element.alternate.urgent,
 element.alternate.active {
-	background-color: transparent;
-	text-color: @fg-col;
+    background-color: transparent;
+    text-color: @fg-col;
+}
+
+element.selected.normal,
+element.selected.urgent,
+element.selected.active {
+    background-color: @mauve;
+    text-color: @bg-col;
 }

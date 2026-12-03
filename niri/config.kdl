@@ -1,6 +1,11 @@
-spawn-at-startup "/usr/libexec/xdg-desktop-portal-gnome"
 spawn-at-startup "dbus-update-activation-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_TYPE"
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+spawn-at-startup "/usr/lib/xdg-desktop-portal-gnome"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
+spawn-at-startup "pipewire"
+spawn-at-startup "pipewire-pulse"
+spawn-at-startup "wireplumber"
 
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "waybar"
@@ -18,6 +23,9 @@ prefer-no-csd
 environment {
     DISPLAY ":1"
     QT_QPA_PLATFORM "wayland"
+    XMODIFIERS "@im=fcitx"
+    QT_IM_MODULE "fcitx"
+    SDL_IM_MODULE "fcitx"
 }
 
 hotkey-overlay {
@@ -105,7 +113,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // screenshot-path null
 
 switch-events {
-    lid-close {spawn "systemctl" "suspend";}
+    lid-close {spawn "loginctl" "suspend";}
 }
 
 window-rule {
@@ -158,11 +166,11 @@ binds {
 
     Mod+Return { spawn "ghostty"; }
     Mod+A { spawn "rofi" "-show" "drun" "-config" "~/.config/rofi/sway.rasi"; }
-    Mod+F { spawn "flatpak" "run" "app.zen_browser.zen" ;}
-    Mod+D { spawn "flatpak" "run" "dev.vencord.Vesktop" ;}
+    Mod+F { spawn "brave-origin" ;}
+    Mod+D { spawn "vesktop" ;}
     Mod+E { spawn "ghostty" "-e" "yazi";}
     Mod+B { spawn "~/.config/waybar/launch.sh"; }
-    Mod+S { spawn "flatpak" "run" "com.spotify.Client"; }
+    Mod+S { spawn "spotify"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
@@ -254,7 +262,7 @@ binds {
     Ctrl+Print { screenshot-window; }
 
     Mod+Shift+E { quit; }
-    Ctrl+Alt+Delete { spawn "rofi" "-show" "menu" "-modi" "'menu:~/.local/share/rofi/scripts/rofi-power-menu-niri --choices=logout/suspend/reboot/shutdown'" "-config" "~/.config/rofi/power.rasi"; }
+    Ctrl+Alt+Delete { spawn "rofi" "-show" "menu" "-modi" "menu:/home/noah/.local/share/rofi/scripts/rofi-power-menu-niri --choices=logout/suspend/reboot/shutdown" "-theme" "catppuccin-mocha-powermenu"; } 
 
     Super+Alt+L { quit; }
     Mod+Shift+P { power-off-monitors; }
