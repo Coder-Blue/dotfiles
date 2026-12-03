@@ -262,7 +262,7 @@ binds {
     Ctrl+Print { screenshot-window; }
 
     Mod+Shift+E { quit; }
-    Ctrl+Alt+Delete { spawn "rofi" "-show" "menu" "-modi" "menu:/home/noah/.local/share/rofi/scripts/rofi-power-menu-niri --choices=logout/suspend/reboot/shutdown" "-theme" "catppuccin-mocha-powermenu"; } 
+    Ctrl+Alt+Delete { spawn "rofi" "-show" "menu" "-modi" "menu:~/.local/share/rofi/scripts/rofi-power-menu-niri --choices=logout/suspend/reboot/shutdown" "-theme" "catppuccin-mocha-powermenu"; } 
 
     Super+Alt+L { quit; }
     Mod+Shift+P { power-off-monitors; }
